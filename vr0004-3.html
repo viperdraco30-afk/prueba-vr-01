@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Interfaz Holográfica VR 3D</title>
+    <meta name="description" content="Holographic VR Interface">
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene bloom="radius: 0.66" background="color: #050a12">
+      
+      <a-sky color="#020408"></a-sky>
+
+      <a-grid static-body material="color: #00e5ff; opacity: 0.2; transparent: true"></a-grid>
+
+      <a-light type="ambient" color="#222"></a-light>
+      <a-light type="point" intensity="1" position="2 4 4" color="#00e5ff"></a-light>
+
+      <a-entity position="0 1.5 -3" animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+        <a-box position="0 0 0" material="color: #00e5ff; wireframe: true; opacity: 0.5" scale="1 1 1"></a-box>
+        <a-sphere position="0 0 0" radius="0.3" material="color: #ff00ff; emissive: #ff00ff; emissiveIntensity: 2"
+                  animation="property: scale; to: 1.2 1.2 1.2; dir: alternate; loop: true; dur: 1000"></a-sphere>
+      </head>
+
+      <a-entity position="-2 2 -2" rotation="0 45 0">
+        <a-plane width="1.5" height="0.8" material="color: #00e5ff; opacity: 0.1; transparent: true">
+            <a-text value="SISTEMA ACTIVO" align="center" color="#00e5ff" width="3"></a-text>
+        </a-plane>
+      </a-entity>
+
+      <a-entity position="2 2 -2" rotation="0 -45 0">
+        <a-plane width="1.5" height="0.8" material="color: #ff00ff; opacity: 0.1; transparent: true">
+            <a-text value="ESCANEANDO... 87%" align="center" color="#ff00ff" width="3"></a-text>
+        </a-plane>
+      </a-entity>
+
+      <a-entity position="0 0 0">
+        <a-sphere position="5 5 -10" radius="0.05" color="#fff"></a-sphere>
+        <a-sphere position="-5 2 -8" radius="0.05" color="#00e5ff"></a-sphere>
+        <a-sphere position="3 -2 -12" radius="0.05" color="#ff00ff"></a-sphere>
+      </a-entity>
+
+      <a-entity camera look-controls wasd-controls position="0 1.6 0">
+        <a-cursor color="#00e5ff"></a-cursor>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
